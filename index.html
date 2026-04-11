@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tina Caballero — Workforce Analytics & Strategy</title>
+<meta name="description" content="Workforce data analyst and employer strategist specializing in labor market intelligence, Power BI, and AI-integrated workforce systems in the Rio Grande Valley.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ─── TOKENS ─── */
+  :root {
+    --ink:        #171210;
+    --paper:      #f8f4ee;
+    --warm-white: #fdfaf6;
+    --mocha:      #7a5c42;
+    --mocha-mid:  #a67d5d;
+    --mocha-light:#d4b898;
+    --cream:      #ede4d4;
+    --cream-dark: #ddd0bc;
+    --gold:       #b8893a;
+    --rust:       #a34e2a;
+    --muted:      #7a6a5a;
+    --border:     #d8ccba;
+  }
+
+  /* ─── RESET ─── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(248,244,238,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(216,204,186,0.4);
+    animation: fadeDown 0.6s ease both;
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-brand span { color: var(--mocha); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -120px; top: 50%;
+    transform: translateY(-50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(180,140,100,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--mocha);
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--mocha-light);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 80px);
+    font-weight: 700;
+    line-height: 1.0;
+    margin-bottom: 10px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero h1 .name-last {
+    display: block;
+    color: var(--mocha);
+    font-style: italic;
+  }
+  .hero-rule {
+    width: 60px; height: 2px;
+    background: var(--gold);
+    margin: 28px 0;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-desc {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 420px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .hero-desc strong { color: var(--ink); font-weight: 500; }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 32px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--mocha); transform: translateY(-1px); }
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 14px 32px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--mocha); color: var(--mocha); transform: translateY(-1px); }
+
+  /* hero right panel */
+  .hero-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-left: 60px;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .stat-card:hover { box-shadow: 0 8px 32px rgba(122,92,66,0.1); transform: translateX(4px); }
+  .stat-icon {
+    font-size: 28px;
+    width: 52px; height: 52px;
+    background: var(--cream);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .stat-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--mocha); margin-bottom: 2px; }
+  .stat-value { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+  .stat-sub { font-size: 12px; color: var(--muted); font-weight: 300; }
+
+  /* ─── SECTION SHELL ─── */
+  section { padding: 100px 60px; }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--mocha);
+    margin-bottom: 16px;
+  }
+  .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--mocha-light); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 56px;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--ink); color: var(--paper); }
+  #about .section-label { color: var(--mocha-light); }
+  #about .section-label::before { background: var(--mocha-mid); }
+  #about .section-title { color: var(--paper); }
+  #about .section-sub { color: rgba(253,250,246,0.55); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .about-body {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(253,250,246,0.8);
+    line-height: 1.9;
+  }
+  .about-body p + p { margin-top: 20px; }
+  .about-body strong { color: var(--mocha-light); font-weight: 500; }
+  .about-sidebar {}
+  .about-detail {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 18px 0;
+  }
+  .about-detail:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .about-detail-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--mocha-light); margin-bottom: 4px; }
+  .about-detail-value { font-size: 14px; color: rgba(253,250,246,0.7); font-weight: 300; }
+
+  /* ─── SKILLS ─── */
+  #skills { background: var(--cream); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .skill-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { box-shadow: 0 8px 32px rgba(122,92,66,0.1); transform: translateY(-3px); }
+  .skill-card-icon { font-size: 28px; margin-bottom: 16px; }
+  .skill-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .skill-card-body { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    background: var(--cream);
+    border: 1px solid var(--cream-dark);
+    color: var(--mocha);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects {}
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--warm-white);
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .project-card:hover { box-shadow: 0 12px 40px rgba(122,92,66,0.12); transform: translateY(-4px); }
+  .project-card.featured {
+    grid-column: span 2;
+    flex-direction: row;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .project-visual {
+    background: var(--cream);
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    flex-shrink: 0;
+  }
+  .project-card.featured .project-visual {
+    width: 280px;
+    height: auto;
+    background: rgba(255,255,255,0.05);
+    font-size: 64px;
+  }
+  .project-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
+  .project-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .project-card.featured .project-title { color: var(--paper); font-size: 28px; }
+  .project-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; flex: 1; margin-bottom: 20px; }
+  .project-card.featured .project-desc { color: rgba(253,250,246,0.6); }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tool {
+    background: var(--cream);
+    color: var(--mocha);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .project-card.featured .project-tool {
+    background: rgba(201,150,58,0.15);
+    color: var(--mocha-light);
+  }
+  .project-status {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--rust);
+    background: rgba(163,78,42,0.08);
+    padding: 4px 12px;
+    border-radius: 20px;
+    width: fit-content;
+  }
+  .project-card.featured .project-status { color: var(--mocha-light); background: rgba(166,125,93,0.15); }
+
+  /* ─── EXPERIENCE ─── */
+  #experience { background: var(--cream); }
+  .exp-list { max-width: 760px; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 32px;
+    padding: 36px 0;
+    border-top: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+  .exp-date { font-size: 12px; font-weight: 500; color: var(--muted); padding-top: 4px; }
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .exp-org { font-size: 13px; font-weight: 600; color: var(--mocha); margin-bottom: 12px; letter-spacing: 0.3px; }
+  .exp-body { font-size: 13.5px; color: var(--muted); line-height: 1.75; }
+  .exp-highlights { margin-top: 12px; display: flex; flex-direction: column; gap: 5px; }
+  .exp-highlight { display: flex; gap: 10px; font-size: 13px; color: var(--ink); }
+  .exp-highlight::before { content: '→'; color: var(--mocha); flex-shrink: 0; font-weight: 600; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 120px 60px;
+  }
+  #contact .section-label { color: var(--mocha-light); justify-content: center; }
+  #contact .section-label::before { background: var(--mocha-mid); }
+  #contact .section-title { color: var(--paper); }
+  .contact-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(253,250,246,0.5);
+    max-width: 480px;
+    margin: 0 auto 48px;
+    line-height: 1.8;
+  }
+  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(253,250,246,0.8);
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .contact-link:hover { background: rgba(166,125,93,0.2); border-color: var(--mocha-mid); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: rgba(253,250,246,0.3);
+  }
+  footer a { color: var(--mocha-mid); text-decoration: none; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 28px; }
+    .nav-links { gap: 20px; }
+    .hero { grid-template-columns: 1fr; padding: 100px 28px 60px; min-height: auto; gap: 48px; }
+    .hero::after { display: none; }
+    .hero-panel { padding-left: 0; }
+    section { padding: 72px 28px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { flex-direction: column; grid-column: span 1; }
+    .project-card.featured .project-visual { width: 100%; height: 140px; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+  @media (max-width: 560px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; }
+    .contact-links { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">T.<span>Caballero</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Workforce Analytics &amp; Strategy</div>
+    <h1>
+      Tina
+      <span class="name-last">Caballero</span>
+    </h1>
+    <div class="hero-rule"></div>
+    <p class="hero-desc">
+      I turn <strong>labor market data into decisions</strong> — building the employer intelligence systems, workforce dashboards, and AI-integrated workflows that help institutions and organizations act on what the data is actually saying.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-secondary">Let's Connect</a>
+    </div>
+  </div>
+
+  <div class="hero-panel">
+    <div class="stat-card">
+      <div class="stat-icon">📊</div>
+      <div>
+        <div class="stat-label">Specialization</div>
+        <div class="stat-value">Labor Market Intelligence</div>
+        <div class="stat-sub">Power BI · Python · BLS · O*NET</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎓</div>
+      <div>
+        <div class="stat-label">Education</div>
+        <div class="stat-value">MS Business Analytics &amp; AI</div>
+        <div class="stat-sub">UTRGV · 2025 · GPA emphasis in AI applications</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🤝</div>
+      <div>
+        <div class="stat-label">Experience</div>
+        <div class="stat-value">7+ Years Workforce Dev</div>
+        <div class="stat-sub">Rio Grande Valley · 16 technical programs</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📍</div>
+      <div>
+        <div class="stat-label">Location</div>
+        <div class="stat-value">Harlingen, Texas</div>
+        <div class="stat-sub">Rio Grande Valley · Open to remote &amp; hybrid</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Data analyst. Workforce strategist.<br>Bridge builder.</div>
+  <div class="about-grid">
+    <div class="about-body">
+      <p>
+        I sit at the intersection of <strong>workforce development and data analytics</strong> — a combination most organizations desperately need but rarely find in one person. With over seven years building employer partnerships and workforce pipelines across the Rio Grande Valley, I know what the data looks like from the ground up.
+      </p>
+      <p>
+        At TSTC Harlingen, I lead employer-facing strategy across 16 technical programs — managing partnerships, tracking outcomes in Power BI, integrating AI tools into daily workflows, and using labor market intelligence to inform program alignment decisions. In parallel, I completed my <strong>Master's in Business Analytics &amp; AI at UTRGV</strong>, applying machine learning, Python, and data systems directly to the workforce challenges I face in my role.
+      </p>
+      <p>
+        What makes me different: I don't just pull reports — I build the systems that generate them. I don't just attend advisory meetings — I bring the labor market data that drives the agenda. And I don't just talk about AI in workforce — I've built automation agents that handle real operational workflows.
+      </p>
+      <p>
+        I'm open to roles in <strong>workforce analytics, labor market intelligence, and data strategy</strong> — particularly in education, energy, economic development, and healthcare sectors where workforce insight creates real impact.
+      </p>
+    </div>
+    <div class="about-sidebar">
+      <div class="about-detail">
+        <div class="about-detail-label">Current Role</div>
+        <div class="about-detail-value">Manager, Employer Relations &amp; Industry Partnerships · TSTC Harlingen</div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-label">Degree</div>
+        <div class="about-detail-value">MS Business Analytics &amp; AI · UTRGV · 2025<br>BA Sociology · UTRGV · 2021</div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-label">Technical Tools</div>
+        <div class="about-detail-value">Power BI · Python · DAX · Pandas · BLS Data Systems · O*NET · Google APIs</div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-label">Domain Expertise</div>
+        <div class="about-detail-value">Labor Market Intelligence · Workforce Pipeline Development · Employer Engagement Strategy · Program-Employer Alignment</div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-label">Open To</div>
+        <div class="about-detail-value">Analyst · Intelligence · Strategy roles in workforce, energy, education &amp; economic development</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal">Core Capabilities</div>
+  <div class="section-title reveal">What I bring to the table</div>
+  <p class="section-sub reveal">A rare combination of analytical depth, domain expertise, and operational experience in workforce systems.</p>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">📈</div>
+      <div class="skill-card-title">Data Analysis &amp; Visualization</div>
+      <div class="skill-card-body">Building dashboards and analytical systems that translate complex workforce and labor market data into clear, actionable intelligence for decision-makers.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">DAX</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">Matplotlib</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🗺️</div>
+      <div class="skill-card-title">Labor Market Intelligence</div>
+      <div class="skill-card-body">Translating occupational demand data, wage trends, and skills gap analysis from primary sources into program-level and employer-facing strategy recommendations.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">BLS</span>
+        <span class="skill-tag">O*NET</span>
+        <span class="skill-tag">TWC/LMCI</span>
+        <span class="skill-tag">TX Career Check</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🤖</div>
+      <div class="skill-card-title">AI Integration &amp; Automation</div>
+      <div class="skill-card-body">Designing and deploying AI-powered workflow automation — including a self-built Gmail automation agent — to reduce manual operational load and scale outreach capacity.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Gmail API</span>
+        <span class="skill-tag">Workflow Automation</span>
+        <span class="skill-tag">LLM Applications</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🤝</div>
+      <div class="skill-card-title">Employer Strategy &amp; Partnerships</div>
+      <div class="skill-card-body">Seven years of building and maintaining employer relationships across technical industries — from initial outreach to cohort sponsorships, advisory boards, and long-term hiring pipelines.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Partnership Development</span>
+        <span class="skill-tag">Advisory Boards</span>
+        <span class="skill-tag">Hiring Pipelines</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">📋</div>
+      <div class="skill-card-title">Data Systems &amp; Pipelines</div>
+      <div class="skill-card-body">Building end-to-end tracking systems — from Google Sheets data entry through Power BI visualization — that give leadership real-time visibility into employer engagement and outcomes.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Data Modeling</span>
+        <span class="skill-tag">Google Sheets</span>
+        <span class="skill-tag">ETL Workflows</span>
+        <span class="skill-tag">Reporting Systems</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">✍️</div>
+      <div class="skill-card-title">Research &amp; Data Storytelling</div>
+      <div class="skill-card-body">Translating quantitative findings into compelling narratives for non-technical audiences — advisory committees, senior leadership, and employer partners — using a sociology-rooted analytical lens.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Workforce Research</span>
+        <span class="skill-tag">Executive Reporting</span>
+        <span class="skill-tag">Survey Analysis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label reveal">Portfolio</div>
+  <div class="section-title reveal">Selected Work</div>
+  <p class="section-sub reveal">Analytics projects built from real workforce data — not classroom exercises.</p>
+  <div class="projects-grid">
+
+    <!-- FEATURED -->
+    <div class="project-card featured reveal">
+      <div class="project-visual">⚡</div>
+      <div class="project-body">
+        <div class="project-tag">Flagship Project · Labor Market Intelligence</div>
+        <div class="project-title">RGV Workforce Intelligence Dashboard</div>
+        <div class="project-desc">An interactive Power BI dashboard mapping occupational demand, wage trends, and skills gaps across the Rio Grande Valley — with filters by industry sector, education level, and program type. Built using BLS, O*NET, and TWC/LMCI data. Designed to support program alignment decisions and employer outreach prioritization for TSTC's 16 technical programs.</div>
+        <div class="project-tools">
+          <span class="project-tool">Power BI</span>
+          <span class="project-tool">DAX</span>
+          <span class="project-tool">BLS Data</span>
+          <span class="project-tool">O*NET</span>
+          <span class="project-tool">Python</span>
+          <span class="project-tool">TWC/LMCI</span>
+        </div>
+        <div class="project-status">In Development · Coming Soon</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-visual">🤖</div>
+      <div class="project-body">
+        <div class="project-tag">AI &amp; Automation</div>
+        <div class="project-title">Gmail Outreach Automation Agent</div>
+        <div class="project-desc">A Python-based automation agent built to handle high-volume employer outreach workflows — personalizing, scheduling, and tracking email communications at scale. Reduced manual outreach time significantly and served as proof-of-concept for AI integration in workforce operations.</div>
+        <div class="project-tools">
+          <span class="project-tool">Python</span>
+          <span class="project-tool">Gmail API</span>
+          <span class="project-tool">Workflow Automation</span>
+        </div>
+        <div class="project-status">Case Study Available</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-visual">📊</div>
+      <div class="project-body">
+        <div class="project-tag">BI &amp; Data Systems</div>
+        <div class="project-title">Employer Engagement Analytics System</div>
+        <div class="project-desc">End-to-end employer tracking pipeline — from structured Google Sheets data entry to a live Power BI dashboard giving leadership real-time visibility into outreach status, partnership stage, and engagement outcomes across 100+ regional employer contacts.</div>
+        <div class="project-tools">
+          <span class="project-tool">Power BI</span>
+          <span class="project-tool">Google Sheets</span>
+          <span class="project-tool">Data Modeling</span>
+        </div>
+        <div class="project-status">Live System · Anonymized Case Study</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-visual">🧠</div>
+      <div class="project-body">
+        <div class="project-tag">Research &amp; Analysis</div>
+        <div class="project-title">AI Workforce Impact: RGV Employer Survey Analysis</div>
+        <div class="project-desc">Python-based analysis of employer perceptions of AI's impact on workforce needs across sectors in the Rio Grande Valley. Includes sector-level comparison, skills gap implications, and recommendations for program alignment. Published as a short-form workforce brief.</div>
+        <div class="project-tools">
+          <span class="project-tool">Python</span>
+          <span class="project-tool">Pandas</span>
+          <span class="project-tool">Matplotlib</span>
+          <span class="project-tool">Survey Research</span>
+        </div>
+        <div class="project-status">In Development</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-visual">📍</div>
+      <div class="project-body">
+        <div class="project-tag">Labor Market Brief</div>
+        <div class="project-title">Electrical Trades Workforce Brief: South Texas</div>
+        <div class="project-desc">A published labor market brief analyzing hiring demand, wage data, and employer landscape for electrical construction trades in South Texas and the RGV. Designed to support TSTC's Electrical Construction Technology program launch and employer outreach strategy.</div>
+        <div class="project-tools">
+          <span class="project-tool">BLS</span>
+          <span class="project-tool">O*NET</span>
+          <span class="project-tool">TWC/LMCI</span>
+          <span class="project-tool">Data Visualization</span>
+        </div>
+        <div class="project-status">In Development</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-visual">🎓</div>
+      <div class="project-body">
+        <div class="project-tag">MSBA Capstone · UTRGV 2025</div>
+        <div class="project-title">Graduate Research: Business Analytics &amp; AI</div>
+        <div class="project-desc">Master's capstone research project from the UTRGV MS in Business Analytics &amp; AI program — applying machine learning and analytical methods to a real-world workforce or business problem. Full details and findings published upon degree completion.</div>
+        <div class="project-tools">
+          <span class="project-tool">Python</span>
+          <span class="project-tool">Machine Learning</span>
+          <span class="project-tool">UTRGV MSBA</span>
+        </div>
+        <div class="project-status">Publishing July 2025</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label reveal">Career History</div>
+  <div class="section-title reveal">Experience</div>
+  <div class="exp-list">
+    <div class="exp-item reveal">
+      <div class="exp-date">Sep 2024 — Present</div>
+      <div>
+        <div class="exp-role">Manager, Employer Relations &amp; Industry Partnerships</div>
+        <div class="exp-org">Texas State Technical College (TSTC) · Harlingen, TX</div>
+        <div class="exp-body">Leading employer-facing strategy across 16 technical programs at TSTC Harlingen, with scope extending to the Fort Bend/Houston area campus.</div>
+        <div class="exp-highlights">
+          <div class="exp-highlight">Built and launched employer tracking system (Google Sheets → Power BI) giving leadership real-time pipeline visibility</div>
+          <div class="exp-highlight">Developed AI workforce impact survey deployed at regional job fair and advisory committee events</div>
+          <div class="exp-highlight">Designed Gmail automation agent to scale employer outreach across 100+ regional contacts</div>
+          <div class="exp-highlight">Led employer outreach strategy for new Electrical Construction Technology program launch</div>
+          <div class="exp-highlight">Organized and executed Spring Job Fair with 20+ employers including Kiewit, NextEra Energy, and RWE Clean Energy</div>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">2017 — 2024</div>
+      <div>
+        <div class="exp-role">Area Director &amp; Workforce Development Leader</div>
+        <div class="exp-org">Young Life · Rio Grande Valley, TX</div>
+        <div class="exp-body">Seven years in nonprofit leadership and community development across the Rio Grande Valley, culminating as Area Director. Built foundational skills in relationship management, stakeholder engagement, event coordination, and organizational strategy that directly inform current workforce development practice.</div>
+        <div class="exp-highlights">
+          <div class="exp-highlight">Managed regional programs, vendor relationships, and multi-stakeholder partnerships</div>
+          <div class="exp-highlight">Led large-scale event coordination and fundraising initiatives</div>
+          <div class="exp-highlight">Developed community outreach and engagement strategy across diverse populations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in Touch</div>
+  <div class="section-title">Open to the right conversation.</div>
+  <p class="contact-sub">Whether you're building a workforce analytics team, need LMI consulting, or want to talk data strategy — reach out.</p>
+  <div class="contact-links">
+    <a href="https://linkedin.com/in/tinacaballero" class="contact-link" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a href="https://github.com/caballeroanalytics" class="contact-link" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      GitHub
+    </a>
+    <a href="/cdn-cgi/l/email-protection#592d303738193a383b3835353c2b3638373835202d303a2a773a3634" class="contact-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Email Me
+    </a>
+    <a href="Ernestina_Tina_Caballero_Resume.pdf" class="contact-link" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Download CV
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Tina Caballero · caballeroanalytics.github.io</span>
+  <span>Workforce Analytics &amp; Strategy · Harlingen, TX</span>
+</footer>
+
+<!-- SCROLL REVEAL SCRIPT -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
