@@ -1,0 +1,913 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;Tina Caballero — Workforce Analytics &amp; Strategy&lt;/title&gt;</p>
+<p class="p1">&lt;meta name="description" content="Workforce data analyst and employer strategist specializing in labor market intelligence, Power BI, and AI-integrated workforce systems in the Rio Grande Valley."&gt;</p>
+<p class="p1">&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ─── TOKENS ─── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--ink:<span class="Apple-converted-space">        </span>#171210;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--paper:<span class="Apple-converted-space">      </span>#f8f4ee;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--warm-white: #fdfaf6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--mocha:<span class="Apple-converted-space">      </span>#7a5c42;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--mocha-mid:<span class="Apple-converted-space">  </span>#a67d5d;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--mocha-light:#d4b898;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--cream:<span class="Apple-converted-space">      </span>#ede4d4;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--cream-dark: #ddd0bc;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--gold: <span class="Apple-converted-space">      </span>#b8893a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--rust: <span class="Apple-converted-space">      </span>#a34e2a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--muted:<span class="Apple-converted-space">      </span>#7a6a5a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--border: <span class="Apple-converted-space">    </span>#d8ccba;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── RESET ─── */</p>
+<p class="p1">*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }</p>
+<p class="p1">html { scroll-behavior: smooth; }</p>
+<p class="p1">body {</p>
+<p class="p1">background: var(–paper);</p>
+<p class="p1">color: var(–ink);</p>
+<p class="p1">font-family: ‘Jost’, sans-serif;</p>
+<p class="p1">font-size: 16px;</p>
+<p class="p1">line-height: 1.7;</p>
+<p class="p1">overflow-x: hidden;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── NOISE TEXTURE OVERLAY ─── */</p>
+<p class="p1">body::before {</p>
+<p class="p1">content: ‘’;</p>
+<p class="p1">position: fixed;</p>
+<p class="p1">inset: 0;</p>
+<p class="p1">background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.04’/%3E%3C/svg%3E”);</p>
+<p class="p1">pointer-events: none;</p>
+<p class="p1">z-index: 1000;</p>
+<p class="p1">opacity: 0.4;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── NAV ─── */</p>
+<p class="p1">nav {</p>
+<p class="p1">position: fixed;</p>
+<p class="p1">top: 0; left: 0; right: 0;</p>
+<p class="p1">z-index: 100;</p>
+<p class="p1">padding: 20px 60px;</p>
+<p class="p1">display: flex;</p>
+<p class="p1">justify-content: space-between;</p>
+<p class="p1">align-items: center;</p>
+<p class="p1">background: rgba(248,244,238,0.88);</p>
+<p class="p1">backdrop-filter: blur(12px);</p>
+<p class="p1">border-bottom: 1px solid rgba(216,204,186,0.4);</p>
+<p class="p1">animation: fadeDown 0.6s ease both;</p>
+<p class="p1">}</p>
+<p class="p1">.nav-brand {</p>
+<p class="p1">font-family: ‘Cormorant Garamond’, serif;</p>
+<p class="p1">font-size: 20px;</p>
+<p class="p1">font-weight: 600;</p>
+<p class="p1">letter-spacing: 0.5px;</p>
+<p class="p1">color: var(–ink);</p>
+<p class="p1">text-decoration: none;</p>
+<p class="p1">}</p>
+<p class="p1">.nav-brand span { color: var(–mocha); }</p>
+<p class="p1">.nav-links { display: flex; gap: 36px; list-style: none; }</p>
+<p class="p1">.nav-links a {</p>
+<p class="p1">font-size: 12px;</p>
+<p class="p1">font-weight: 500;</p>
+<p class="p1">letter-spacing: 2px;</p>
+<p class="p1">text-transform: uppercase;</p>
+<p class="p1">color: var(–muted);</p>
+<p class="p1">text-decoration: none;</p>
+<p class="p1">transition: color 0.2s;</p>
+<p class="p1">}</p>
+<p class="p1">.nav-links a:hover { color: var(–ink); }</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── HERO ─── */</p>
+<p class="p1">.hero {</p>
+<p class="p1">min-height: 100vh;</p>
+<p class="p1">display: grid;</p>
+<p class="p1">grid-template-columns: 1fr 1fr;</p>
+<p class="p1">align-items: center;</p>
+<p class="p1">padding: 120px 60px 80px;</p>
+<p class="p1">position: relative;</p>
+<p class="p1">overflow: hidden;</p>
+<p class="p1">}</p>
+<p class="p1">.hero::after {</p>
+<p class="p1">content: ‘’;</p>
+<p class="p1">position: absolute;</p>
+<p class="p1">right: -120px; top: 50%;</p>
+<p class="p1">transform: translateY(-50%);</p>
+<p class="p1">width: 600px; height: 600px;</p>
+<p class="p1">border-radius: 50%;</p>
+<p class="p1">background: radial-gradient(circle, rgba(180,140,100,0.12) 0%, transparent 65%);</p>
+<p class="p1">pointer-events: none;</p>
+<p class="p1">}</p>
+<p class="p1">.hero-content { position: relative; z-index: 2; }</p>
+<p class="p1">.hero-eyebrow {</p>
+<p class="p1">display: inline-flex;</p>
+<p class="p1">align-items: center;</p>
+<p class="p1">gap: 12px;</p>
+<p class="p1">font-size: 10px;</p>
+<p class="p1">font-weight: 600;</p>
+<p class="p1">letter-spacing: 3.5px;</p>
+<p class="p1">text-transform: uppercase;</p>
+<p class="p1">color: var(–mocha);</p>
+<p class="p1">margin-bottom: 28px;</p>
+<p class="p1">animation: fadeUp 0.7s 0.1s ease both;</p>
+<p class="p1">}</p>
+<p class="p1">.hero-eyebrow::before {</p>
+<p class="p1">content: ‘’;</p>
+<p class="p1">display: block;</p>
+<p class="p1">width: 32px; height: 1px;</p>
+<p class="p1">background: var(–mocha-light);</p>
+<p class="p1">}</p>
+<p class="p1">.hero h1 {</p>
+<p class="p1">font-family: ‘Cormorant Garamond’, serif;</p>
+<p class="p1">font-size: clamp(52px, 6vw, 80px);</p>
+<p class="p1">font-weight: 700;</p>
+<p class="p1">line-height: 1.0;</p>
+<p class="p1">margin-bottom: 10px;</p>
+<p class="p1">animation: fadeUp 0.7s 0.2s ease both;</p>
+<p class="p1">}</p>
+<p class="p1">.hero h1 .name-last {</p>
+<p class="p1">display: block;</p>
+<p class="p1">color: var(–mocha);</p>
+<p class="p1">font-style: italic;</p>
+<p class="p1">}</p>
+<p class="p1">.hero-rule {</p>
+<p class="p1">width: 60px; height: 2px;</p>
+<p class="p1">background: var(–gold);</p>
+<p class="p1">margin: 28px 0;</p>
+<p class="p1">animation: fadeUp 0.7s 0.3s ease both;</p>
+<p class="p1">}</p>
+<p class="p1">.hero-desc {</p>
+<p class="p1">font-size: 16px;</p>
+<p class="p1">font-weight: 300;</p>
+<p class="p1">color: var(–muted);</p>
+<p class="p1">max-width: 420px;</p>
+<p class="p1">line-height: 1.8;</p>
+<p class="p1">margin-bottom: 40px;</p>
+<p class="p1">animation: fadeUp 0.7s 0.4s ease both;</p>
+<p class="p1">}</p>
+<p class="p1">.hero-desc strong { color: var(–ink); font-weight: 500; }</p>
+<p class="p1">.hero-actions {</p>
+<p class="p1">display: flex;</p>
+<p class="p1">gap: 16px;</p>
+<p class="p1">flex-wrap: wrap;</p>
+<p class="p1">animation: fadeUp 0.7s 0.5s ease both;</p>
+<p class="p1">}</p>
+<p class="p1">.btn-primary {</p>
+<p class="p1">background: var(–ink);</p>
+<p class="p1">color: var(–paper);</p>
+<p class="p1">padding: 14px 32px;</p>
+<p class="p1">font-size: 11px;</p>
+<p class="p1">font-weight: 600;</p>
+<p class="p1">letter-spacing: 2px;</p>
+<p class="p1">text-transform: uppercase;</p>
+<p class="p1">text-decoration: none;</p>
+<p class="p1">border-radius: 2px;</p>
+<p class="p1">transition: background 0.2s, transform 0.2s;</p>
+<p class="p1">}</p>
+<p class="p1">.btn-primary:hover { background: var(–mocha); transform: translateY(-1px); }</p>
+<p class="p1">.btn-secondary {</p>
+<p class="p1">border: 1px solid var(–border);</p>
+<p class="p1">color: var(–muted);</p>
+<p class="p1">padding: 14px 32px;</p>
+<p class="p1">font-size: 11px;</p>
+<p class="p1">font-weight: 600;</p>
+<p class="p1">letter-spacing: 2px;</p>
+<p class="p1">text-transform: uppercase;</p>
+<p class="p1">text-decoration: none;</p>
+<p class="p1">border-radius: 2px;</p>
+<p class="p1">transition: border-color 0.2s, color 0.2s, transform 0.2s;</p>
+<p class="p1">}</p>
+<p class="p1">.btn-secondary:hover { border-color: var(–mocha); color: var(–mocha); transform: translateY(-1px); }</p>
+<p class="p2"><br></p>
+<p class="p1">/* hero right panel */</p>
+<p class="p1">.hero-panel {</p>
+<p class="p1">display: flex;</p>
+<p class="p1">flex-direction: column;</p>
+<p class="p1">gap: 16px;</p>
+<p class="p1">padding-left: 60px;</p>
+<p class="p1">position: relative;</p>
+<p class="p1">z-index: 2;</p>
+<p class="p1">animation: fadeUp 0.7s 0.4s ease both;</p>
+<p class="p1">}</p>
+<p class="p1">.stat-card {</p>
+<p class="p1">background: var(–warm-white);</p>
+<p class="p1">border: 1px solid var(–border);</p>
+<p class="p1">border-radius: 10px;</p>
+<p class="p1">padding: 24px 28px;</p>
+<p class="p1">display: flex;</p>
+<p class="p1">align-items: center;</p>
+<p class="p1">gap: 20px;</p>
+<p class="p1">transition: box-shadow 0.2s, transform 0.2s;</p>
+<p class="p1">}</p>
+<p class="p1">.stat-card:hover { box-shadow: 0 8px 32px rgba(122,92,66,0.1); transform: translateX(4px); }</p>
+<p class="p1">.stat-icon {</p>
+<p class="p1">font-size: 28px;</p>
+<p class="p1">width: 52px; height: 52px;</p>
+<p class="p1">background: var(–cream);</p>
+<p class="p1">border-radius: 8px;</p>
+<p class="p1">display: flex; align-items: center; justify-content: center;</p>
+<p class="p1">flex-shrink: 0;</p>
+<p class="p1">}</p>
+<p class="p1">.stat-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(–mocha); margin-bottom: 2px; }</p>
+<p class="p1">.stat-value { font-family: ‘Cormorant Garamond’, serif; font-size: 22px; font-weight: 700; color: var(–ink); line-height: 1.1; }</p>
+<p class="p1">.stat-sub { font-size: 12px; color: var(–muted); font-weight: 300; }</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── SECTION SHELL ─── */</p>
+<p class="p1">section { padding: 100px 60px; }</p>
+<p class="p1">.section-label {</p>
+<p class="p1">display: inline-flex;</p>
+<p class="p1">align-items: center;</p>
+<p class="p1">gap: 12px;</p>
+<p class="p1">font-size: 10px;</p>
+<p class="p1">font-weight: 600;</p>
+<p class="p1">letter-spacing: 3.5px;</p>
+<p class="p1">text-transform: uppercase;</p>
+<p class="p1">color: var(–mocha);</p>
+<p class="p1">margin-bottom: 16px;</p>
+<p class="p1">}</p>
+<p class="p1">.section-label::before { content: ‘’; display: block; width: 24px; height: 1px; background: var(–mocha-light); }</p>
+<p class="p1">.section-title {</p>
+<p class="p1">font-family: ‘Cormorant Garamond’, serif;</p>
+<p class="p1">font-size: clamp(36px, 4vw, 52px);</p>
+<p class="p1">font-weight: 700;</p>
+<p class="p1">line-height: 1.1;</p>
+<p class="p1">margin-bottom: 16px;</p>
+<p class="p1">}</p>
+<p class="p1">.section-sub {</p>
+<p class="p1">font-size: 15px;</p>
+<p class="p1">font-weight: 300;</p>
+<p class="p1">color: var(–muted);</p>
+<p class="p1">max-width: 520px;</p>
+<p class="p1">line-height: 1.8;</p>
+<p class="p1">margin-bottom: 56px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── ABOUT ─── */</p>
+<p class="p1">#about { background: var(–ink); color: var(–paper); }</p>
+<p class="p1">#about .section-label { color: var(–mocha-light); }</p>
+<p class="p1">#about .section-label::before { background: var(–mocha-mid); }</p>
+<p class="p1">#about .section-title { color: var(–paper); }</p>
+<p class="p1">#about .section-sub { color: rgba(253,250,246,0.55); }</p>
+<p class="p1">.about-grid {</p>
+<p class="p1">display: grid;</p>
+<p class="p1">grid-template-columns: 1.2fr 1fr;</p>
+<p class="p1">gap: 64px;</p>
+<p class="p1">align-items: start;</p>
+<p class="p1">}</p>
+<p class="p1">.about-body {</p>
+<p class="p1">font-size: 16px;</p>
+<p class="p1">font-weight: 300;</p>
+<p class="p1">color: rgba(253,250,246,0.8);</p>
+<p class="p1">line-height: 1.9;</p>
+<p class="p1">}</p>
+<p class="p1">.about-body p + p { margin-top: 20px; }</p>
+<p class="p1">.about-body strong { color: var(–mocha-light); font-weight: 500; }</p>
+<p class="p1">.about-sidebar {}</p>
+<p class="p1">.about-detail {</p>
+<p class="p1">border-top: 1px solid rgba(255,255,255,0.08);</p>
+<p class="p1">padding: 18px 0;</p>
+<p class="p1">}</p>
+<p class="p1">.about-detail:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }</p>
+<p class="p1">.about-detail-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(–mocha-light); margin-bottom: 4px; }</p>
+<p class="p1">.about-detail-value { font-size: 14px; color: rgba(253,250,246,0.7); font-weight: 300; }</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── SKILLS ─── */</p>
+<p class="p1">#skills { background: var(–cream); }</p>
+<p class="p1">.skills-grid {</p>
+<p class="p1">display: grid;</p>
+<p class="p1">grid-template-columns: repeat(3, 1fr);</p>
+<p class="p1">gap: 20px;</p>
+<p class="p1">}</p>
+<p class="p1">.skill-card {</p>
+<p class="p1">background: var(–warm-white);</p>
+<p class="p1">border: 1px solid var(–border);</p>
+<p class="p1">border-radius: 10px;</p>
+<p class="p1">padding: 28px;</p>
+<p class="p1">transition: box-shadow 0.2s, transform 0.2s;</p>
+<p class="p1">}</p>
+<p class="p1">.skill-card:hover { box-shadow: 0 8px 32px rgba(122,92,66,0.1); transform: translateY(-3px); }</p>
+<p class="p1">.skill-card-icon { font-size: 28px; margin-bottom: 16px; }</p>
+<p class="p1">.skill-card-title {</p>
+<p class="p1">font-family: ‘Cormorant Garamond’, serif;</p>
+<p class="p1">font-size: 20px;</p>
+<p class="p1">font-weight: 700;</p>
+<p class="p1">margin-bottom: 12px;</p>
+<p class="p1">}</p>
+<p class="p1">.skill-card-body { font-size: 13px; color: var(–muted); line-height: 1.7; margin-bottom: 16px; }</p>
+<p class="p1">.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }</p>
+<p class="p1">.skill-tag {</p>
+<p class="p1">background: var(–cream);</p>
+<p class="p1">border: 1px solid var(–cream-dark);</p>
+<p class="p1">color: var(–mocha);</p>
+<p class="p1">font-size: 10px;</p>
+<p class="p1">font-weight: 600;</p>
+<p class="p1">letter-spacing: 0.5px;</p>
+<p class="p1">padding: 3px 10px;</p>
+<p class="p1">border-radius: 20px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── PROJECTS ─── */</p>
+<p class="p1">#projects {}</p>
+<p class="p1">.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }</p>
+<p class="p1">.project-card {</p>
+<p class="p1">border: 1px solid var(–border);</p>
+<p class="p1">border-radius: 12px;</p>
+<p class="p1">overflow: hidden;</p>
+<p class="p1">background: var(–warm-white);</p>
+<p class="p1">transition: box-shadow 0.2s, transform 0.2s;</p>
+<p class="p1">display: flex;</p>
+<p class="p1">flex-direction: column;</p>
+<p class="p1">}</p>
+<p class="p1">.project-card:hover { box-shadow: 0 12px 40px rgba(122,92,66,0.12); transform: translateY(-4px); }</p>
+<p class="p1">.project-card.featured {</p>
+<p class="p1">grid-column: span 2;</p>
+<p class="p1">flex-direction: row;</p>
+<p class="p1">background: var(–ink);</p>
+<p class="p1">border-color: var(–ink);</p>
+<p class="p1">color: var(–paper);</p>
+<p class="p1">}</p>
+<p class="p1">.project-visual {</p>
+<p class="p1">background: var(–cream);</p>
+<p class="p1">height: 180px;</p>
+<p class="p1">display: flex;</p>
+<p class="p1">align-items: center;</p>
+<p class="p1">justify-content: center;</p>
+<p class="p1">font-size: 48px;</p>
+<p class="p1">flex-shrink: 0;</p>
+<p class="p1">}</p>
+<p class="p1">.project-card.featured .project-visual {</p>
+<p class="p1">width: 280px;</p>
+<p class="p1">height: auto;</p>
+<p class="p1">background: rgba(255,255,255,0.05);</p>
+<p class="p1">font-size: 64px;</p>
+<p class="p1">}</p>
+<p class="p1">.project-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }</p>
+<p class="p1">.project-tag {</p>
+<p class="p1">font-size: 9px;</p>
+<p class="p1">font-weight: 700;</p>
+<p class="p1">letter-spacing: 2.5px;</p>
+<p class="p1">text-transform: uppercase;</p>
+<p class="p1">color: var(–gold);</p>
+<p class="p1">margin-bottom: 10px;</p>
+<p class="p1">}</p>
+<p class="p1">.project-title {</p>
+<p class="p1">font-family: ‘Cormorant Garamond’, serif;</p>
+<p class="p1">font-size: 22px;</p>
+<p class="p1">font-weight: 700;</p>
+<p class="p1">margin-bottom: 10px;</p>
+<p class="p1">line-height: 1.2;</p>
+<p class="p1">}</p>
+<p class="p1">.project-card.featured .project-title { color: var(–paper); font-size: 28px; }</p>
+<p class="p1">.project-desc { font-size: 13.5px; color: var(–muted); line-height: 1.7; flex: 1; margin-bottom: 20px; }</p>
+<p class="p1">.project-card.featured .project-desc { color: rgba(253,250,246,0.6); }</p>
+<p class="p1">.project-tools { display: flex; flex-wrap: wrap; gap: 6px; }</p>
+<p class="p1">.project-tool {</p>
+<p class="p1">background: var(–cream);</p>
+<p class="p1">color: var(–mocha);</p>
+<p class="p1">font-size: 10px;</p>
+<p class="p1">font-weight: 600;</p>
+<p class="p1">padding: 3px 10px;</p>
+<p class="p1">border-radius: 20px;</p>
+<p class="p1">}</p>
+<p class="p1">.project-card.featured .project-tool {</p>
+<p class="p1">background: rgba(201,150,58,0.15);</p>
+<p class="p1">color: var(–mocha-light);</p>
+<p class="p1">}</p>
+<p class="p1">.project-status {</p>
+<p class="p1">display: inline-block;</p>
+<p class="p1">margin-top: 16px;</p>
+<p class="p1">font-size: 10px;</p>
+<p class="p1">font-weight: 600;</p>
+<p class="p1">letter-spacing: 1.5px;</p>
+<p class="p1">text-transform: uppercase;</p>
+<p class="p1">color: var(–rust);</p>
+<p class="p1">background: rgba(163,78,42,0.08);</p>
+<p class="p1">padding: 4px 12px;</p>
+<p class="p1">border-radius: 20px;</p>
+<p class="p1">width: fit-content;</p>
+<p class="p1">}</p>
+<p class="p1">.project-card.featured .project-status { color: var(–mocha-light); background: rgba(166,125,93,0.15); }</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── EXPERIENCE ─── */</p>
+<p class="p1">#experience { background: var(–cream); }</p>
+<p class="p1">.exp-list { max-width: 760px; }</p>
+<p class="p1">.exp-item {</p>
+<p class="p1">display: grid;</p>
+<p class="p1">grid-template-columns: 160px 1fr;</p>
+<p class="p1">gap: 32px;</p>
+<p class="p1">padding: 36px 0;</p>
+<p class="p1">border-top: 1px solid var(–border);</p>
+<p class="p1">}</p>
+<p class="p1">.exp-item:last-child { border-bottom: 1px solid var(–border); }</p>
+<p class="p1">.exp-date { font-size: 12px; font-weight: 500; color: var(–muted); padding-top: 4px; }</p>
+<p class="p1">.exp-role {</p>
+<p class="p1">font-family: ‘Cormorant Garamond’, serif;</p>
+<p class="p1">font-size: 20px;</p>
+<p class="p1">font-weight: 700;</p>
+<p class="p1">margin-bottom: 2px;</p>
+<p class="p1">}</p>
+<p class="p1">.exp-org { font-size: 13px; font-weight: 600; color: var(–mocha); margin-bottom: 12px; letter-spacing: 0.3px; }</p>
+<p class="p1">.exp-body { font-size: 13.5px; color: var(–muted); line-height: 1.75; }</p>
+<p class="p1">.exp-highlights { margin-top: 12px; display: flex; flex-direction: column; gap: 5px; }</p>
+<p class="p1">.exp-highlight { display: flex; gap: 10px; font-size: 13px; color: var(–ink); }</p>
+<p class="p1">.exp-highlight::before { content: ‘→’; color: var(–mocha); flex-shrink: 0; font-weight: 600; }</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── CONTACT ─── */</p>
+<p class="p1">#contact {</p>
+<p class="p1">background: var(–ink);</p>
+<p class="p1">color: var(–paper);</p>
+<p class="p1">text-align: center;</p>
+<p class="p1">padding: 120px 60px;</p>
+<p class="p1">}</p>
+<p class="p1">#contact .section-label { color: var(–mocha-light); justify-content: center; }</p>
+<p class="p1">#contact .section-label::before { background: var(–mocha-mid); }</p>
+<p class="p1">#contact .section-title { color: var(–paper); }</p>
+<p class="p1">.contact-sub {</p>
+<p class="p1">font-size: 16px;</p>
+<p class="p1">font-weight: 300;</p>
+<p class="p1">color: rgba(253,250,246,0.5);</p>
+<p class="p1">max-width: 480px;</p>
+<p class="p1">margin: 0 auto 48px;</p>
+<p class="p1">line-height: 1.8;</p>
+<p class="p1">}</p>
+<p class="p1">.contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }</p>
+<p class="p1">.contact-link {</p>
+<p class="p1">display: flex;</p>
+<p class="p1">align-items: center;</p>
+<p class="p1">gap: 10px;</p>
+<p class="p1">background: rgba(255,255,255,0.06);</p>
+<p class="p1">border: 1px solid rgba(255,255,255,0.1);</p>
+<p class="p1">color: rgba(253,250,246,0.8);</p>
+<p class="p1">padding: 14px 28px;</p>
+<p class="p1">border-radius: 4px;</p>
+<p class="p1">font-size: 12px;</p>
+<p class="p1">font-weight: 500;</p>
+<p class="p1">letter-spacing: 1.5px;</p>
+<p class="p1">text-transform: uppercase;</p>
+<p class="p1">text-decoration: none;</p>
+<p class="p1">transition: background 0.2s, border-color 0.2s, transform 0.2s;</p>
+<p class="p1">}</p>
+<p class="p1">.contact-link:hover { background: rgba(166,125,93,0.2); border-color: var(–mocha-mid); transform: translateY(-2px); }</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── FOOTER ─── */</p>
+<p class="p1">footer {</p>
+<p class="p1">background: var(–ink);</p>
+<p class="p1">border-top: 1px solid rgba(255,255,255,0.06);</p>
+<p class="p1">padding: 28px 60px;</p>
+<p class="p1">display: flex;</p>
+<p class="p1">justify-content: space-between;</p>
+<p class="p1">align-items: center;</p>
+<p class="p1">font-size: 11px;</p>
+<p class="p1">color: rgba(253,250,246,0.3);</p>
+<p class="p1">}</p>
+<p class="p1">footer a { color: var(–mocha-mid); text-decoration: none; }</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── ANIMATIONS ─── */</p>
+<p class="p1">@keyframes fadeUp {</p>
+<p class="p1">from { opacity: 0; transform: translateY(24px); }</p>
+<p class="p1">to <span class="Apple-converted-space">  </span>{ opacity: 1; transform: translateY(0); }</p>
+<p class="p1">}</p>
+<p class="p1">@keyframes fadeDown {</p>
+<p class="p1">from { opacity: 0; transform: translateY(-16px); }</p>
+<p class="p1">to <span class="Apple-converted-space">  </span>{ opacity: 1; transform: translateY(0); }</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* scroll reveal */</p>
+<p class="p1">.reveal {</p>
+<p class="p1">opacity: 0;</p>
+<p class="p1">transform: translateY(28px);</p>
+<p class="p1">transition: opacity 0.7s ease, transform 0.7s ease;</p>
+<p class="p1">}</p>
+<p class="p1">.reveal.visible { opacity: 1; transform: none; }</p>
+<p class="p2"><br></p>
+<p class="p1">/* ─── RESPONSIVE ─── */</p>
+<p class="p1">@media (max-width: 900px) {</p>
+<p class="p1">nav { padding: 18px 28px; }</p>
+<p class="p1">.nav-links { gap: 20px; }</p>
+<p class="p1">.hero { grid-template-columns: 1fr; padding: 100px 28px 60px; min-height: auto; gap: 48px; }</p>
+<p class="p1">.hero::after { display: none; }</p>
+<p class="p1">.hero-panel { padding-left: 0; }</p>
+<p class="p1">section { padding: 72px 28px; }</p>
+<p class="p1">.about-grid { grid-template-columns: 1fr; gap: 40px; }</p>
+<p class="p1">.skills-grid { grid-template-columns: 1fr 1fr; }</p>
+<p class="p1">.projects-grid { grid-template-columns: 1fr; }</p>
+<p class="p1">.project-card.featured { flex-direction: column; grid-column: span 1; }</p>
+<p class="p1">.project-card.featured .project-visual { width: 100%; height: 140px; }</p>
+<p class="p1">.exp-item { grid-template-columns: 1fr; gap: 8px; }</p>
+<p class="p1">footer { flex-direction: column; gap: 8px; text-align: center; }</p>
+<p class="p1">}</p>
+<p class="p1">@media (max-width: 560px) {</p>
+<p class="p1">.skills-grid { grid-template-columns: 1fr; }</p>
+<p class="p1">.hero-actions { flex-direction: column; }</p>
+<p class="p1">.contact-links { flex-direction: column; align-items: center; }</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- NAV --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;a href="#" class="nav-brand"&gt;T.&lt;span&gt;Caballero&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;ul class="nav-links"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#skills"&gt;Skills&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#projects"&gt;Work&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#experience"&gt;Experience&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/ul&gt;</p>
+<p class="p1">&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- HERO --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section class="hero" id="home"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="hero-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-eyebrow"&gt;Workforce Analytics &amp;amp; Strategy&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Tina</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="name-last"&gt;Caballero&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-rule"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="hero-desc"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>I turn &lt;strong&gt;labor market data into decisions&lt;/strong&gt; — building the employer intelligence systems, workforce dashboards, and AI-integrated workflows that help institutions and organizations act on what the data is actually saying.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-actions"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#projects" class="btn-primary"&gt;View My Work&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#contact" class="btn-secondary"&gt;Let's Connect&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="hero-panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-icon"&gt;📊&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-label"&gt;Specialization&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-value"&gt;Labor Market Intelligence&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-sub"&gt;Power BI · Python · BLS · O*NET&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-icon"&gt;🎓&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-label"&gt;Education&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-value"&gt;MS Business Analytics &amp;amp; AI&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-sub"&gt;UTRGV · 2025 · GPA emphasis in AI applications&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-icon"&gt;🤝&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-label"&gt;Experience&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-value"&gt;7+ Years Workforce Dev&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-sub"&gt;Rio Grande Valley · 16 technical programs&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-icon"&gt;📍&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-label"&gt;Location&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-value"&gt;Harlingen, Texas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-sub"&gt;Rio Grande Valley · Open to remote &amp;amp; hybrid&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ABOUT --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section id="about"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;About Me&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title"&gt;Data analyst. Workforce strategist.&lt;br&gt;Bridge builder.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="about-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="about-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>I sit at the intersection of &lt;strong&gt;workforce development and data analytics&lt;/strong&gt; — a combination most organizations desperately need but rarely find in one person. With over seven years building employer partnerships and workforce pipelines across the Rio Grande Valley, I know what the data looks like from the ground up.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>At TSTC Harlingen, I lead employer-facing strategy across 16 technical programs — managing partnerships, tracking outcomes in Power BI, integrating AI tools into daily workflows, and using labor market intelligence to inform program alignment decisions. In parallel, I completed my &lt;strong&gt;Master's in Business Analytics &amp;amp; AI at UTRGV&lt;/strong&gt;, applying machine learning, Python, and data systems directly to the workforce challenges I face in my role.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>What makes me different: I don't just pull reports — I build the systems that generate them. I don't just attend advisory meetings — I bring the labor market data that drives the agenda. And I don't just talk about AI in workforce — I've built automation agents that handle real operational workflows.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>I'm open to roles in &lt;strong&gt;workforce analytics, labor market intelligence, and data strategy&lt;/strong&gt; — particularly in education, energy, economic development, and healthcare sectors where workforce insight creates real impact.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="about-sidebar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="about-detail"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="about-detail-label"&gt;Current Role&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="about-detail-value"&gt;Manager, Employer Relations &amp;amp; Industry Partnerships · TSTC Harlingen&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="about-detail"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="about-detail-label"&gt;Degree&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="about-detail-value"&gt;MS Business Analytics &amp;amp; AI · UTRGV · 2025&lt;br&gt;BA Sociology · UTRGV · 2021&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="about-detail"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="about-detail-label"&gt;Technical Tools&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="about-detail-value"&gt;Power BI · Python · DAX · Pandas · BLS Data Systems · O*NET · Google APIs&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="about-detail"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="about-detail-label"&gt;Domain Expertise&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="about-detail-value"&gt;Labor Market Intelligence · Workforce Pipeline Development · Employer Engagement Strategy · Program-Employer Alignment&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="about-detail"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="about-detail-label"&gt;Open To&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="about-detail-value"&gt;Analyst · Intelligence · Strategy roles in workforce, energy, education &amp;amp; economic development&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- SKILLS --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section id="skills"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label reveal"&gt;Core Capabilities&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title reveal"&gt;What I bring to the table&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="section-sub reveal"&gt;A rare combination of analytical depth, domain expertise, and operational experience in workforce systems.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="skills-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="skill-card reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-icon"&gt;📈&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-title"&gt;Data Analysis &amp;amp; Visualization&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-body"&gt;Building dashboards and analytical systems that translate complex workforce and labor market data into clear, actionable intelligence for decision-makers.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-tags"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Power BI&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;DAX&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Python&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Pandas&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Matplotlib&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="skill-card reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-icon"&gt;🗺️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-title"&gt;Labor Market Intelligence&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-body"&gt;Translating occupational demand data, wage trends, and skills gap analysis from primary sources into program-level and employer-facing strategy recommendations.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-tags"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;BLS&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;O*NET&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;TWC/LMCI&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;TX Career Check&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="skill-card reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-icon"&gt;🤖&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-title"&gt;AI Integration &amp;amp; Automation&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-body"&gt;Designing and deploying AI-powered workflow automation — including a self-built Gmail automation agent — to reduce manual operational load and scale outreach capacity.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-tags"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Python&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Gmail API&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Workflow Automation&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;LLM Applications&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="skill-card reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-icon"&gt;🤝&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-title"&gt;Employer Strategy &amp;amp; Partnerships&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-body"&gt;Seven years of building and maintaining employer relationships across technical industries — from initial outreach to cohort sponsorships, advisory boards, and long-term hiring pipelines.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-tags"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Partnership Development&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Advisory Boards&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Hiring Pipelines&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="skill-card reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-icon"&gt;📋&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-title"&gt;Data Systems &amp;amp; Pipelines&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-body"&gt;Building end-to-end tracking systems — from Google Sheets data entry through Power BI visualization — that give leadership real-time visibility into employer engagement and outcomes.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-tags"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Data Modeling&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Google Sheets&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;ETL Workflows&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Reporting Systems&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="skill-card reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-icon"&gt;✍️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-title"&gt;Research &amp;amp; Data Storytelling&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-card-body"&gt;Translating quantitative findings into compelling narratives for non-technical audiences — advisory committees, senior leadership, and employer partners — using a sociology-rooted analytical lens.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="skill-tags"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Workforce Research&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Executive Reporting&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="skill-tag"&gt;Survey Analysis&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- PROJECTS --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section id="projects"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label reveal"&gt;Portfolio&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title reveal"&gt;Selected Work&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="section-sub reveal"&gt;Analytics projects built from real workforce data — not classroom exercises.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="projects-grid"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">```</p>
+<p class="p1">&lt;!-- FEATURED --&gt;</p>
+<p class="p1">&lt;div class="project-card featured reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="project-visual"&gt;⚡&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="project-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-tag"&gt;Flagship Project · Labor Market Intelligence&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-title"&gt;RGV Workforce Intelligence Dashboard&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-desc"&gt;An interactive Power BI dashboard mapping occupational demand, wage trends, and skills gaps across the Rio Grande Valley — with filters by industry sector, education level, and program type. Built using BLS, O*NET, and TWC/LMCI data. Designed to support program alignment decisions and employer outreach prioritization for TSTC's 16 technical programs.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-tools"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Power BI&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;DAX&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;BLS Data&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;O*NET&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Python&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;TWC/LMCI&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-status"&gt;In Development · Coming Soon&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="project-card reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="project-visual"&gt;🤖&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="project-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-tag"&gt;AI &amp;amp; Automation&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-title"&gt;Gmail Outreach Automation Agent&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-desc"&gt;A Python-based automation agent built to handle high-volume employer outreach workflows — personalizing, scheduling, and tracking email communications at scale. Reduced manual outreach time significantly and served as proof-of-concept for AI integration in workforce operations.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-tools"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Python&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Gmail API&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Workflow Automation&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-status"&gt;Case Study Available&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="project-card reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="project-visual"&gt;📊&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="project-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-tag"&gt;BI &amp;amp; Data Systems&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-title"&gt;Employer Engagement Analytics System&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-desc"&gt;End-to-end employer tracking pipeline — from structured Google Sheets data entry to a live Power BI dashboard giving leadership real-time visibility into outreach status, partnership stage, and engagement outcomes across 100+ regional employer contacts.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-tools"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Power BI&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Google Sheets&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Data Modeling&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-status"&gt;Live System · Anonymized Case Study&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="project-card reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="project-visual"&gt;🧠&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="project-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-tag"&gt;Research &amp;amp; Analysis&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-title"&gt;AI Workforce Impact: RGV Employer Survey Analysis&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-desc"&gt;Python-based analysis of employer perceptions of AI's impact on workforce needs across sectors in the Rio Grande Valley. Includes sector-level comparison, skills gap implications, and recommendations for program alignment. Published as a short-form workforce brief.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-tools"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Python&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Pandas&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Matplotlib&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Survey Research&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-status"&gt;In Development&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="project-card reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="project-visual"&gt;📍&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="project-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-tag"&gt;Labor Market Brief&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-title"&gt;Electrical Trades Workforce Brief: South Texas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-desc"&gt;A published labor market brief analyzing hiring demand, wage data, and employer landscape for electrical construction trades in South Texas and the RGV. Designed to support TSTC's Electrical Construction Technology program launch and employer outreach strategy.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-tools"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;BLS&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;O*NET&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;TWC/LMCI&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Data Visualization&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-status"&gt;In Development&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="project-card reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="project-visual"&gt;🎓&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="project-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-tag"&gt;MSBA Capstone · UTRGV 2025&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-title"&gt;Graduate Research: Business Analytics &amp;amp; AI&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-desc"&gt;Master's capstone research project from the UTRGV MS in Business Analytics &amp;amp; AI program — applying machine learning and analytical methods to a real-world workforce or business problem. Full details and findings published upon degree completion.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-tools"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Python&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;Machine Learning&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="project-tool"&gt;UTRGV MSBA&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="project-status"&gt;Publishing July 2025&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">```</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- EXPERIENCE --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section id="experience"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label reveal"&gt;Career History&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title reveal"&gt;Experience&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="exp-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="exp-item reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="exp-date"&gt;Sep 2024 — Present&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="exp-role"&gt;Manager, Employer Relations &amp;amp; Industry Partnerships&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="exp-org"&gt;Texas State Technical College (TSTC) · Harlingen, TX&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="exp-body"&gt;Leading employer-facing strategy across 16 technical programs at TSTC Harlingen, with scope extending to the Fort Bend/Houston area campus.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="exp-highlights"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="exp-highlight"&gt;Built and launched employer tracking system (Google Sheets → Power BI) giving leadership real-time pipeline visibility&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="exp-highlight"&gt;Developed AI workforce impact survey deployed at regional job fair and advisory committee events&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="exp-highlight"&gt;Designed Gmail automation agent to scale employer outreach across 100+ regional contacts&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="exp-highlight"&gt;Led employer outreach strategy for new Electrical Construction Technology program launch&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="exp-highlight"&gt;Organized and executed Spring Job Fair with 20+ employers including Kiewit, NextEra Energy, and RWE Clean Energy&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="exp-item reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="exp-date"&gt;2017 — 2024&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="exp-role"&gt;Area Director &amp;amp; Workforce Development Leader&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="exp-org"&gt;Young Life · Rio Grande Valley, TX&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="exp-body"&gt;Seven years in nonprofit leadership and community development across the Rio Grande Valley, culminating as Area Director. Built foundational skills in relationship management, stakeholder engagement, event coordination, and organizational strategy that directly inform current workforce development practice.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="exp-highlights"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="exp-highlight"&gt;Managed regional programs, vendor relationships, and multi-stakeholder partnerships&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="exp-highlight"&gt;Led large-scale event coordination and fundraising initiatives&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="exp-highlight"&gt;Developed community outreach and engagement strategy across diverse populations&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- CONTACT --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section id="contact"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Get in Touch&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title"&gt;Open to the right conversation.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="contact-sub"&gt;Whether you're building a workforce analytics team, need LMI consulting, or want to talk data strategy — reach out.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="contact-links"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="https://linkedin.com/in/tinacaballero" class="contact-link" target="_blank"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"&gt;&lt;path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/&gt;&lt;rect x="2" y="9" width="4" height="12"/&gt;&lt;circle cx="4" cy="4" r="2"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>LinkedIn</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="https://github.com/caballeroanalytics" class="contact-link" target="_blank"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"&gt;&lt;path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>GitHub</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="mailto:tina@caballeroanalytics.com" class="contact-link"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;&lt;path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/&gt;&lt;polyline points="22,6 12,13 2,6"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Email Me</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="caballeroanalytics_resume.pdf" class="contact-link" target="_blank"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/&gt;&lt;polyline points="14 2 14 8 20 8"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Download CV</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- FOOTER --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span&gt;© 2025 Tina Caballero · caballeroanalytics.github.io&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span&gt;Workforce Analytics &amp;amp; Strategy · Harlingen, TX&lt;/span&gt;</p>
+<p class="p1">&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- SCROLL REVEAL SCRIPT --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const reveals = document.querySelectorAll('.reveal');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const observer = new IntersectionObserver((entries) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>entries.forEach((entry, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (entry.isIntersecting) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; entry.target.classList.add('visible'), i * 80);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>observer.unobserve(entry.target);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}, { threshold: 0.1 });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>reveals.forEach(el =&gt; observer.observe(el));</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
